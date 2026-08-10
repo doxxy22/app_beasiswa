@@ -1,0 +1,83 @@
+{
+  "id": "766c3f3e-10ec-4825-8138-e7f523d01fcf",
+  "version": "3.0",
+  "name": "New Project",
+  "url": "http://www.google.com",
+  "urls": [
+    "http://www.google.com"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "72043afa-b9c6-4d3b-8474-4bf1e06f6012",
+      "name": "New Suite",
+      "parallel": false,
+      "persistSession": false,
+      "tests": [
+        "856a29a3-1f70-4ba6-97f2-04448b5ad413"
+      ],
+      "timeout": 30000
+    }
+  ],
+  "tests": [
+    {
+      "id": "856a29a3-1f70-4ba6-97f2-04448b5ad413",
+      "name": "1. Login Sukes",
+      "commands": [
+        {
+          "id": "eb90eef4-d155-49fc-a1dc-eaf38983b50e",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app",
+          "value": "",
+          "isBreakpoint": false
+        },
+        {
+          "command": "type",
+          "target": "id=username",
+          "value": "admin",
+          "id": "f7ac845d-28a2-427c-b16d-967cce8c16c1",
+          "isBreakpoint": false
+        },
+        {
+          "command": "type",
+          "target": "id=password",
+          "value": "admin123",
+          "id": "3490d5ca-e526-46e4-bbd9-a502a71188be",
+          "isBreakpoint": false
+        }
+      ]
+    },
+    {
+      "id": "f8ade3f0-fd8f-4f43-bdca-ed9eb5ca0431",
+      "name": "2. Login Gagal",
+      "commands": [
+        {
+          "id": "10b50616-7752-4341-b104-516d752ef2f8",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app",
+          "value": "",
+          "opensWindow": false
+        },
+        {
+          "command": "type",
+          "target": "id=username",
+          "value": "admin",
+          "id": "3832669d-109e-43d9-9ef2-295f82a9d259"
+        },
+        {
+          "command": "type",
+          "target": "id=password",
+          "value": "admin123",
+          "id": "ac098a27-afe2-4d3d-9eeb-da6d67134927"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "dependencies": {},
+    "tests": [],
+    "jest": {
+      "extraGlobals": []
+    }
+  }
+}

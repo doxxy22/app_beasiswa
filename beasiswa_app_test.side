@@ -1,0 +1,770 @@
+{
+  "id": "beasiswa-app-test-suite",
+  "version": "2.0",
+  "name": "Beasiswa App Test Suite",
+  "url": "http://localhost/beasiswa_app",
+  "tests": [
+    {
+      "id": "test-login-valid",
+      "name": "TC-001: Login dengan Kredensial Valid",
+      "commands": [
+        {
+          "id": "open-login",
+          "comment": "Buka halaman login",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/login.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-login-page",
+          "comment": "Verifikasi halaman login",
+          "command": "assertTitle",
+          "target": "Login - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "type-username",
+          "comment": "Input username",
+          "command": "type",
+          "target": "id=username",
+          "targets": [
+            [
+              "id=username",
+              "id"
+            ],
+            [
+              "name=username",
+              "name"
+            ],
+            [
+              "css=#username",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='username']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form//input[@type='text']",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//input[contains(@class,'form-control')]",
+              "xpath:position"
+            ]
+          ],
+          "value": "admin"
+        },
+        {
+          "id": "type-password",
+          "comment": "Input password",
+          "command": "type",
+          "target": "id=password",
+          "targets": [
+            [
+              "id=password",
+              "id"
+            ],
+            [
+              "name=password",
+              "name"
+            ],
+            [
+              "css=#password",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='password']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "admin123"
+        },
+        {
+          "id": "click-login-button",
+          "comment": "Klik tombol Masuk",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [
+            [
+              "css=button.btn-primary",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@type='submit']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form//button",
+              "xpath:idRelative"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "verify-dashboard",
+          "comment": "Verifikasi berhasil login dan redirect ke dashboard",
+          "command": "assertTitle",
+          "target": "Dashboard - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-sidebar",
+          "comment": "Verifikasi sidebar muncul",
+          "command": "assertElementPresent",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-login-invalid-username",
+      "name": "TC-002: Login dengan Username Salah",
+      "commands": [
+        {
+          "id": "open-login",
+          "comment": "Buka halaman login",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/login.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "type-wrong-username",
+          "comment": "Input username salah",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "wrong_user"
+        },
+        {
+          "id": "type-password",
+          "comment": "Input password",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "admin123"
+        },
+        {
+          "id": "click-login",
+          "comment": "Klik tombol Masuk",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-error",
+          "comment": "Tunggu error message",
+          "command": "waitForElementVisible",
+          "target": "css=.alert-error",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "verify-error",
+          "comment": "Verifikasi error message muncul",
+          "command": "assertText",
+          "target": "css=.alert-error",
+          "targets": [],
+          "value": "Username atau password salah!"
+        },
+        {
+          "id": "verify-still-on-login",
+          "comment": "Verifikasi masih di halaman login",
+          "command": "assertTitle",
+          "target": "Login - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-login-invalid-password",
+      "name": "TC-003: Login dengan Password Salah",
+      "commands": [
+        {
+          "id": "open-login",
+          "comment": "Buka halaman login",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/login.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "type-username",
+          "comment": "Input username",
+          "command": "type",
+          "target": "id=username",
+          "targets": [],
+          "value": "admin"
+        },
+        {
+          "id": "type-wrong-password",
+          "comment": "Input password salah",
+          "command": "type",
+          "target": "id=password",
+          "targets": [],
+          "value": "wrong_pass"
+        },
+        {
+          "id": "click-login",
+          "comment": "Klik tombol Masuk",
+          "command": "click",
+          "target": "css=button.btn-primary",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-error",
+          "comment": "Tunggu error message",
+          "command": "waitForElementVisible",
+          "target": "css=.alert-error",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "verify-error",
+          "comment": "Verifikasi error message",
+          "command": "assertText",
+          "target": "css=.alert-error",
+          "targets": [],
+          "value": "Username atau password salah!"
+        }
+      ]
+    },
+    {
+      "id": "test-dashboard-display",
+      "name": "TC-006: Tampilan Dashboard",
+      "commands": [
+        {
+          "id": "verify-stats-cards",
+          "comment": "Verifikasi statistik cards muncul",
+          "command": "assertElementPresent",
+          "target": "css=.stats-grid",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-top-5",
+          "comment": "Verifikasi Top 5 Siswa Terbaik",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(text(),'Top 5 Siswa Terbaik')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-beasiswa-list",
+          "comment": "Verifikasi Daftar Beasiswa",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(text(),'Daftar Beasiswa')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-navigation",
+      "name": "TC-007: Navigasi dari Dashboard",
+      "commands": [
+        {
+          "id": "click-data-siswa",
+          "comment": "Klik menu Data Siswa",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'siswa.php')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-siswa-page",
+          "comment": "Verifikasi halaman Data Siswa",
+          "command": "assertTitle",
+          "target": "Data Siswa - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "click-data-beasiswa",
+          "comment": "Klik menu Data Beasiswa",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'beasiswa.php')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-beasiswa-page",
+          "comment": "Verifikasi halaman Data Beasiswa",
+          "command": "assertTitle",
+          "target": "Data Beasiswa - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "click-laporan",
+          "comment": "Klik menu Laporan",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'laporan.php')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-laporan-page",
+          "comment": "Verifikasi halaman Laporan",
+          "command": "assertTitle",
+          "target": "Laporan - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "click-dashboard",
+          "comment": "Klik menu Dashboard",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'index.php')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-dashboard-page",
+          "comment": "Verifikasi kembali ke dashboard",
+          "command": "assertTitle",
+          "target": "Dashboard - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-add-siswa",
+      "name": "TC-008: Tambah Data Siswa Baru",
+      "commands": [
+        {
+          "command": "type",
+          "target": "id=nis",
+          "value": "100",
+          "id": "9d2bd47b-96c1-4a74-bc73-53ce290ed153"
+        },
+        {
+          "id": "wait-nis-filled",
+          "comment": "Verifikasi NIS terisi",
+          "command": "assertValue",
+          "target": "id=nis",
+          "targets": [],
+          "value": "100"
+        },
+        {
+          "id": "type-nama",
+          "comment": "Input Nama",
+          "command": "type",
+          "target": "id=nama",
+          "targets": [],
+          "value": "Budi Santoso"
+        },
+        {
+          "id": "wait-nama-filled",
+          "comment": "Verifikasi Nama terisi",
+          "command": "assertValue",
+          "target": "id=nama",
+          "targets": [],
+          "value": "Budi Santoso"
+        },
+        {
+          "id": "type-kelas",
+          "comment": "Input Kelas",
+          "command": "type",
+          "target": "id=kelas",
+          "targets": [],
+          "value": "XII IPA 1"
+        },
+        {
+          "id": "wait-kelas-filled",
+          "comment": "Verifikasi Kelas terisi",
+          "command": "assertValue",
+          "target": "id=kelas",
+          "targets": [],
+          "value": "XII IPA 1"
+        },
+        {
+          "id": "type-jurusan",
+          "comment": "Input Jurusan",
+          "command": "type",
+          "target": "id=jurusan",
+          "targets": [],
+          "value": "IPA"
+        },
+        {
+          "id": "wait-jurusan-filled",
+          "comment": "Verifikasi Jurusan terisi",
+          "command": "assertValue",
+          "target": "id=jurusan",
+          "targets": [],
+          "value": "IPA"
+        },
+        {
+          "id": "type-nilai",
+          "comment": "Input Nilai Rata-rata",
+          "command": "type",
+          "target": "id=nilai_rata_rata",
+          "targets": [],
+          "value": "85.5"
+        },
+        {
+          "id": "select-semester",
+          "comment": "Pilih Semester",
+          "command": "select",
+          "target": "id=semester",
+          "targets": [],
+          "value": "value=Ganjil 2024"
+        },
+        {
+          "id": "type-prestasi",
+          "comment": "Input Prestasi",
+          "command": "type",
+          "target": "id=prestasi",
+          "targets": [],
+          "value": "Juara 1 Olimpiade Matematika"
+        },
+        {
+          "command": "click",
+          "target": "xpath=//form//button[@type='submit']",
+          "value": "",
+          "id": "5b908270-309e-42f0-b98d-3b569726ac78"
+        },
+        {
+          "id": "verify-no-error",
+          "comment": "Verifikasi tidak ada error message",
+          "command": "assertElementNotPresent",
+          "target": "css=.alert-error",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-edit-siswa",
+      "name": "TC-009: Edit Data Siswa",
+      "commands": [
+        {
+          "id": "go-to-siswa",
+          "comment": "Buka halaman Data Siswa",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/siswa.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-table",
+          "comment": "Tunggu tabel muncul",
+          "command": "waitForElementPresent",
+          "target": "css=.table",
+          "targets": [],
+          "value": "3000"
+        },
+        {
+          "id": "click-edit-first",
+          "comment": "Klik tombol Edit pada siswa pertama",
+          "command": "click",
+          "target": "xpath=(//a[contains(@class,'btn-warning')])[1]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-form-edit",
+          "comment": "Tunggu form edit muncul",
+          "command": "waitForElementVisible",
+          "target": "id=formCard",
+          "targets": [],
+          "value": "3000"
+        },
+        {
+          "id": "clear-nilai",
+          "comment": "Clear field nilai",
+          "command": "type",
+          "target": "id=nilai_rata_rata",
+          "targets": [],
+          "value": "${KEY_BACKSPACE}${KEY_BACKSPACE}${KEY_BACKSPACE}${KEY_BACKSPACE}${KEY_BACKSPACE}"
+        },
+        {
+          "id": "type-nilai-new",
+          "comment": "Input nilai baru",
+          "command": "type",
+          "target": "id=nilai_rata_rata",
+          "targets": [],
+          "value": "90.0"
+        },
+        {
+          "id": "click-simpan",
+          "comment": "Klik tombol Simpan",
+          "command": "click",
+          "target": "xpath=//form//button[@type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-success",
+          "comment": "Tunggu success message",
+          "command": "waitForElementPresent",
+          "target": "css=.alert-success",
+          "targets": [],
+          "value": "5000"
+        }
+      ]
+    },
+    {
+      "id": "test-add-beasiswa",
+      "name": "TC-010: Tambah Data Beasiswa Baru",
+      "commands": [
+        {
+          "id": "go-to-beasiswa",
+          "comment": "Buka halaman Data Beasiswa",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/beasiswa.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-tambah-button-beasiswa",
+          "comment": "Tunggu tombol Tambah Beasiswa muncul",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[contains(.,'Tambah Beasiswa')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "click-tambah-beasiswa",
+          "comment": "Klik tombol Tambah Beasiswa",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Tambah Beasiswa')]",
+          "targets": [
+            [
+              "xpath=//button[contains(.,'Tambah Beasiswa')]",
+              "xpath:idRelative"
+            ],
+            [
+              "css=button.btn-primary",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@class='btn btn-primary']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//div[@class='page-header']//button",
+              "xpath:idRelative"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "wait-form",
+          "comment": "Tunggu form muncul",
+          "command": "waitForElementVisible",
+          "target": "id=formCard",
+          "targets": [],
+          "value": "3000"
+        },
+        {
+          "id": "type-nama-beasiswa",
+          "comment": "Input Nama Beasiswa",
+          "command": "type",
+          "target": "id=nama_beasiswa",
+          "targets": [],
+          "value": "Beasiswa Unggulan"
+        },
+        {
+          "id": "type-kuota",
+          "comment": "Input Kuota",
+          "command": "type",
+          "target": "id=kuota",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "type-jumlah-dana",
+          "comment": "Input Jumlah Dana",
+          "command": "type",
+          "target": "id=jumlah_dana",
+          "targets": [],
+          "value": "5000000"
+        },
+        {
+          "id": "type-syarat-nilai",
+          "comment": "Input Syarat Minimal Nilai",
+          "command": "type",
+          "target": "id=syarat_minimal_nilai",
+          "targets": [],
+          "value": "80.0"
+        },
+        {
+          "id": "type-deskripsi",
+          "comment": "Input Deskripsi",
+          "command": "type",
+          "target": "id=deskripsi",
+          "targets": [],
+          "value": "Beasiswa untuk siswa berprestasi"
+        },
+        {
+          "id": "click-simpan",
+          "comment": "Klik tombol Simpan",
+          "command": "click",
+          "target": "xpath=//form//button[@type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "wait-success",
+          "comment": "Tunggu success message",
+          "command": "waitForElementPresent",
+          "target": "css=.alert-success",
+          "targets": [],
+          "value": "5000"
+        }
+      ]
+    },
+    {
+      "id": "test-laporan-display",
+      "name": "TC-011: Tampilan Laporan Semua Semester",
+      "commands": [
+        {
+          "id": "go-to-laporan",
+          "comment": "Buka halaman Laporan",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/laporan.php",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-laporan-title",
+          "comment": "Verifikasi title halaman",
+          "command": "assertTitle",
+          "target": "Laporan - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-stats",
+          "comment": "Verifikasi statistik muncul",
+          "command": "assertElementPresent",
+          "target": "css=.stats-grid",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-table",
+          "comment": "Verifikasi tabel muncul",
+          "command": "assertElementPresent",
+          "target": "css=#reportTable",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "test-logout",
+      "name": "TC-005: Logout",
+      "commands": [
+        {
+          "id": "click-logout",
+          "comment": "Klik menu Logout",
+          "command": "click",
+          "target": "xpath=//a[contains(@href,'logout.php')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "verify-login-page",
+          "comment": "Verifikasi kembali ke halaman login",
+          "command": "assertTitle",
+          "target": "Login - Aplikasi Manajemen Beasiswa",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "try-access-dashboard",
+          "comment": "Coba akses dashboard tanpa login",
+          "command": "open",
+          "target": "http://localhost/beasiswa_app/index.php",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-all-tests",
+      "name": "All Tests",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "test-login-valid",
+        "test-login-invalid-username",
+        "test-login-invalid-password",
+        "test-dashboard-display",
+        "test-navigation",
+        "test-add-siswa",
+        "test-edit-siswa",
+        "test-add-beasiswa",
+        "test-laporan-display",
+        "test-logout"
+      ]
+    },
+    {
+      "id": "suite-authentication",
+      "name": "Authentication Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "test-login-valid",
+        "test-login-invalid-username",
+        "test-login-invalid-password",
+        "test-logout"
+      ]
+    },
+    {
+      "id": "suite-crud",
+      "name": "CRUD Operations Tests",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "test-login-valid",
+        "test-add-siswa",
+        "test-edit-siswa",
+        "test-add-beasiswa"
+      ]
+    },
+    {
+      "id": "suite-dashboard-navigation",
+      "name": "Dashboard & Navigation Tests",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "test-login-valid",
+        "test-dashboard-display",
+        "test-navigation"
+      ]
+    },
+    {
+      "id": "suite-laporan",
+      "name": "Laporan Tests",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "test-login-valid",
+        "test-laporan-display"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost/beasiswa_app"
+  ],
+  "plugins": []
+}

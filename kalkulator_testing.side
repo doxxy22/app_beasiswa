@@ -1,0 +1,529 @@
+{
+  "id": "bdfc3d14-a0db-4a8a-b687-69fdc53b4897",
+  "version": "3.0",
+  "name": "kalkulator",
+  "url": "http://www.google.com",
+  "urls": [
+    "http://www.google.com"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "d64cc38c-5abb-4714-a432-6d5048d9ecbd",
+      "name": "New Suite",
+      "parallel": false,
+      "persistSession": false,
+      "tests": [
+        "903fbf96-a865-4b56-9214-66d47216f080"
+      ],
+      "timeout": 30000
+    }
+  ],
+  "tests": [
+    {
+      "id": "903fbf96-a865-4b56-9214-66d47216f080",
+      "name": "TC-01_Grade_A",
+      "commands": [
+        {
+          "id": "4adcaeb0-fc7a-4bc0-9127-ad5d1e339432",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido",
+          "id": "d111c4bc-9f7f-462d-b1fc-75ecd45920d0"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "90",
+          "id": "82c8f3f1-84a8-4a38-8591-74f0757841ea"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "85",
+          "id": "7787fbf4-1456-483e-9ca8-ac1f5d730983"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "80",
+          "id": "05419033-d3af-4d77-a22f-20753214f781"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "90",
+          "id": "64c219a8-aecc-4c0f-9107-afb629bed9ba"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "17695af9-dc27-46f6-875b-9ad724fa2fa0"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "73c5431e-5874-46a7-b926-89ab55c11ca9"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "86.50",
+          "id": "48eb810f-1704-4c37-bccd-5be01e4bb965"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "A",
+          "id": "fa252653-c293-4fc7-a75f-78b8fe08f384"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Lulus dengan predikat A.",
+          "id": "047a7337-346b-4d80-80e6-705aaf575095"
+        }
+      ]
+    },
+    {
+      "id": "a5f0d8f3-9a06-4f1e-94e5-261e7fb4c6ef",
+      "name": "TC-02_Grade_B",
+      "commands": [
+        {
+          "id": "67defdea-b859-439a-8acf-98547bb87721",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido Anugrah",
+          "id": "688669ea-559c-47f3-969c-3c63671a6326"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "75",
+          "id": "1d79ecf8-3355-46ee-b187-408996e6b4a9"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "70",
+          "id": "7ee2603b-831b-443a-8fdd-1a61a6e3e640"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "65",
+          "id": "300513d4-a1e7-4b25-85a5-f39ce03792c6"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "80",
+          "id": "7ae6a7ca-aa9c-45f3-9e39-bc6fce1efaba"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "db4dc8bd-b362-40fa-b74c-0ac2a718b203"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "72.00",
+          "id": "19f4727a-fd58-4641-806a-f3e4b2655b04"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "B",
+          "id": "a6d26079-c3a0-4673-99fd-9d4da91ce536"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Lulus dengan predikat B.",
+          "id": "335fbdda-464e-44ff-b08d-7332f96bbf91"
+        }
+      ]
+    },
+    {
+      "id": "a93ac2b5-3eac-4165-84c3-45011dc9ad17",
+      "name": "TC-03_Grade_C",
+      "commands": [
+        {
+          "id": "77688dc7-5b55-4c80-b4e1-6e7db689209d",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido",
+          "id": "9326ef9b-d867-4b47-827c-20bdc57edd72"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "60",
+          "id": "aae74549-6991-46f8-b123-71c766f1f37b"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "60",
+          "id": "89a1da2c-f141-4f3f-a71a-ecb7848f78b3"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "60",
+          "id": "3710d3ba-e958-4fc1-b782-e7d0375b7024"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "75",
+          "id": "1e791536-845d-4a2b-9490-3bb2d8cad253"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "753e3a0c-f084-4e1a-b78d-4087271ac623"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "1f93798e-f3db-4d74-9bce-6991492ec68d"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "61.50",
+          "id": "6fbc92ad-076d-4813-b986-0660bb71b082"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "C",
+          "id": "14fabc41-1d6f-4593-93a6-341b8ce57139"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Lulus dengan predikat C.",
+          "id": "923040e5-9a56-4acb-ae61-62eb11fe4248"
+        }
+      ]
+    },
+    {
+      "id": "ca879e4a-8514-459a-b15f-5930039ad741",
+      "name": "TC-04_Grade_D",
+      "commands": [
+        {
+          "id": "94124366-7cbf-410f-a938-07e8df03269b",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido",
+          "id": "9fe0dc9a-e3df-4b4b-95ef-8e85b93cbe75"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "60",
+          "id": "92afc62e-0dd5-45bf-bad5-18b4d7d6637b"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "60",
+          "id": "fa11e9d0-0317-43b2-9ad0-6fc755182fae"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "60",
+          "id": "7455039e-71bd-4253-af44-503d8801cc66"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "50",
+          "id": "ab7da3ec-36bc-4f2e-b1f6-f4b244b37d55"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "3d6ac473-86c1-40a5-a821-d44e7536fcfe"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "9ccb8f95-1e2e-476f-847e-0826a7baa55f"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "59.00",
+          "id": "06bf294b-f05c-4da9-86a0-55fe6ec747f5"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "D",
+          "id": "14e19701-f981-452c-83e5-96566a41426b"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Grade D — presensi kurang dari 75% sehingga mendapat D.",
+          "id": "32d4d5fa-269a-4887-89c6-1fd0e5e16b38"
+        }
+      ]
+    },
+    {
+      "id": "02d71fc9-49fb-45e1-8883-190c9243e478",
+      "name": "TC-05_Grade_E",
+      "commands": [
+        {
+          "id": "26c6a6f6-1e02-4d55-9adb-e3df41f924b3",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido",
+          "id": "95ef4e4e-cfea-48f2-ab7c-680c499d8a72"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "40",
+          "id": "f41443b7-cc53-4349-a972-09d45b20e992"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "45",
+          "id": "d619f6ad-e136-4325-b9af-7ef0dc20ce39"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "50",
+          "id": "11801549-c01f-4a7a-9cb6-1328de2f461d"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "80",
+          "id": "4ab80103-1a23-4b76-9ee0-50ab80c0ead2"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "5dc9da13-1944-4404-a89e-d3280b25dd11"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "5bffae4f-e0c7-48dd-89d5-b8d2d36211a1"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "47.50",
+          "id": "91678452-f3ed-41f8-9ece-014fdb20636f"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "E",
+          "id": "534b00b7-7e93-4f4a-947d-12f135b84da0"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Nilai di bawah standar — predikat E.",
+          "id": "b2431e91-295a-4daf-9c9e-47c1d44cd235"
+        }
+      ]
+    },
+    {
+      "id": "91cc92a2-80e3-4e4b-b121-a4f1341140d4",
+      "name": "TC-06_Presensi_Kurang_E",
+      "commands": [
+        {
+          "id": "b057fbb2-84e6-4458-b975-a30ecc6264a4",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "rido",
+          "id": "005b9e7f-c030-4856-8462-13d1a41396fb"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "90",
+          "id": "6f0149ca-8a1a-41a8-b56f-542503f04206"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "99",
+          "id": "2c84e868-35e5-48c7-97a2-bb1b311defcd"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "80",
+          "id": "a71f0338-b69f-48ea-afaf-7d37a79a6029"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "49",
+          "id": "9572bf84-b481-40bc-be79-215f2fda8bbe"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "4c73b009-c7aa-484d-9cd4-f41fa03bba17"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "18771ce6-1b2f-4857-a7c0-636ef7e525d9"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "86.60",
+          "id": "b9a60ae8-6442-4df7-8eb5-6ce1da6adbe0"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "E",
+          "id": "6a80c1e4-f54c-4025-8cac-3645e297eb54"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Grade E — presensi kurang dari 50% (syarat minimum tidak terpenuhi).",
+          "id": "25bc2f07-ac88-43d3-a468-993dd5aaf27b"
+        }
+      ]
+    },
+    {
+      "id": "de0a5b7d-6701-4ad0-8aba-42ae8184a16f",
+      "name": "TC-07_Presensi_D",
+      "commands": [
+        {
+          "id": "79717cf6-ce88-4e95-b71a-92dff43fa803",
+          "command": "open",
+          "target": "http://localhost/kalkulator/",
+          "value": ""
+        },
+        {
+          "command": "type",
+          "target": "id=nama",
+          "value": "Rido",
+          "id": "0ceda315-6536-47e9-8a0d-e9d2c89031df"
+        },
+        {
+          "command": "type",
+          "target": "id=uas",
+          "value": "80",
+          "id": "e4f49bc4-8ca4-4d9e-bb3a-3dcc59fb09b5"
+        },
+        {
+          "command": "type",
+          "target": "id=uts",
+          "value": "90",
+          "id": "c404c60f-372c-4bea-99f6-f394555b68db"
+        },
+        {
+          "command": "type",
+          "target": "id=tugas",
+          "value": "80",
+          "id": "7db49144-ca95-4e01-8ce2-72e4f5b95a20"
+        },
+        {
+          "command": "type",
+          "target": "id=presensi",
+          "value": "74",
+          "id": "4dde3ab9-102c-4a98-9413-1d75076c67a2"
+        },
+        {
+          "command": "click",
+          "target": "id=btnCalculate",
+          "value": "",
+          "id": "4e4dbf4c-b480-4554-84e5-9f25c9a1f408"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "id=outputNilai",
+          "value": "",
+          "id": "ebf3c818-445b-4fad-bda4-509de38c485d"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputNilai",
+          "value": "82.40",
+          "id": "671c62c1-1372-468b-9da0-9a0e15300cde"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputGrade",
+          "value": "D",
+          "id": "cd382863-b544-4b37-aa42-aebdf54f686f"
+        },
+        {
+          "command": "assertText",
+          "target": "id=outputPesan",
+          "value": "Grade D — presensi kurang dari 75% sehingga mendapat D.",
+          "id": "6ce217b4-52a5-402d-b71d-9408d5aaedc1"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "dependencies": {},
+    "tests": [],
+    "jest": {
+      "extraGlobals": []
+    }
+  }
+}
